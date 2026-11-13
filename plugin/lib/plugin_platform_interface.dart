@@ -1,6 +1,6 @@
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
-import 'plugin_method_channel.dart';
+import 'plugin_pigeon.dart';
 
 abstract class PluginPlatform extends PlatformInterface {
   /// Constructs a PluginPlatform.
@@ -8,11 +8,11 @@ abstract class PluginPlatform extends PlatformInterface {
 
   static final Object _token = Object();
 
-  static PluginPlatform _instance = MethodChannelPlugin();
+  static PluginPlatform _instance = PigeonPlugin();
 
-  /// The default instance of [PluginPlatform] to use.
+  /// The instance of [PluginPlatform] to use.
   ///
-  /// Defaults to [MethodChannelPlugin].
+  /// Defaults to [PigeonPlugin].
   static PluginPlatform get instance => _instance;
 
   /// Platform-specific implementations should set this with their own

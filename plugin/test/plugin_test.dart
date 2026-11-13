@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plugin/plugin.dart';
+import 'package:plugin/plugin_pigeon.dart';
 import 'package:plugin/plugin_platform_interface.dart';
-import 'package:plugin/plugin_method_channel.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 
 class MockPluginPlatform
@@ -12,10 +12,10 @@ class MockPluginPlatform
 }
 
 void main() {
-  final PluginPlatform initialPlatform = PluginPlatform.instance;
+  final initialPlatform = PluginPlatform.instance;
 
-  test('$MethodChannelPlugin is the default instance', () {
-    expect(initialPlatform, isInstanceOf<MethodChannelPlugin>());
+  test('PigeonPlugin is the default instance', () {
+    expect(initialPlatform, isInstanceOf<PigeonPlugin>());
   });
 
   test('getPlatformVersion', () async {

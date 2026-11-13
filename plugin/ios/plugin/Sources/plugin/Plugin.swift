@@ -1,19 +1,13 @@
 import Flutter
 import UIKit
 
-public class Plugin: NSObject, FlutterPlugin {
+public class Plugin: NSObject, FlutterPlugin, PluginApi {
   public static func register(with registrar: FlutterPluginRegistrar) {
-    let channel = FlutterMethodChannel(name: "plugin", binaryMessenger: registrar.messenger())
     let instance = Plugin()
-    registrar.addMethodCallDelegate(instance, channel: channel)
+    PluginApiSetup.setUp(binaryMessenger: registrar.messenger(), api: instance)
   }
 
-  public func handle(_ call: FlutterMethodCall, result: @escaping FlutterResult) {
-    switch call.method {
-    case "getPlatformVersion":
-      result("iOS " + UIDevice.current.systemVersion)
-    default:
-      result(FlutterMethodNotImplemented)
-    }
+  public func getPlatformVersion() throws -> String {
+    return "iOS " + UIDevice.current.systemVersion
   }
 }
