@@ -1,28 +1,12 @@
 # sample-flutter
 
-```
-fvm releases
-```
+Install the tools pinned in `.mise.toml`:
 
 ```
-fvm install && \
-yes | fvm use && \
-rm -rf sample plugin
+mise install
 ```
 
-```
-fvm flutter create \
-  --org com.oximeeg \
-  --project-name sample \
-  sample
-```
+Run `mise run update` to clean and regenerate both the sample app and plugin.
 
-```
-fvm flutter create \
-  --org com.oximeeg \
-  --template=plugin \
-  --platforms=android,ios \
-  -a kotlin \
-  -i swift \
-  plugin
-```
+Individual tasks are available as `mise run init`, `mise run app`, and
+`mise run plugin`. Running `mise run` executes the default `init` task.
