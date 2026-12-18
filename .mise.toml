@@ -1,5 +1,5 @@
 [tools]
-flutter = "3.50.1"
+flutter = "3.50.2"
 
 [tasks.default]
 run = "mise run init"
@@ -10,13 +10,16 @@ run = "git clean -ffdx"
 
 [tasks.update]
 description = "Regenerate the sample app and plugin"
-run = [
-  "mise run init",
-  "rm -rf sample plugin",
-  "mise install",
-  "mise run app",
-  "mise run plugin",
-]
+usage = 'arg "[version]"'
+shell = "bash -euo pipefail -c"
+run = """
+version="${usage_version:-$(mise current flutter)}"
+mise run init
+rm -rf sample plugin
+mise use --path .mise.toml "flutter@$version"
+mise run --tool "flutter@$version" app
+mise run --tool "flutter@$version" plugin
+"""
 
 [tasks.app]
 description = "Create the sample Flutter app"
